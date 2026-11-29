@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7f6">
+  <meta name="description" content="Kartu ulang tahun kecil yang dibuat Rizky khusus untuk Nana.">
+  <title>Untuk Nana — 4 Desember</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fffaf8;
+      --wash: #fff0f2;
+      --rose: #d96f8c;
+      --rose-dark: #a74665;
+      --ink: #492d38;
+      --muted: #92737d;
+      --line: #f0d9de;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 34px 20px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 8% 12%, rgba(244, 190, 203, .26), transparent 28rem),
+        radial-gradient(ellipse at 92% 90%, rgba(246, 210, 216, .34), transparent 30rem),
+        #fff7f6;
+      font-family: var(--sans);
+    }
+    .page { width: min(100%, 720px); }
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 5px 17px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .topline span:last-child { color: var(--rose-dark); }
+    .card {
+      position: relative;
+      overflow: hidden;
+      min-height: 490px;
+      padding: clamp(30px, 7vw, 68px);
+      border: 1px solid rgba(218, 159, 174, .48);
+      border-radius: 5px 5px 5px 36px;
+      background: var(--paper);
+      box-shadow: 0 20px 55px rgba(131, 74, 91, .10), 0 3px 8px rgba(131, 74, 91, .04);
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 7px;
+      background: repeating-linear-gradient(135deg, #e7a2b3 0 9px, #f6d2d9 9px 18px, #fff4f4 18px 27px);
+    }
+    .card::after {
+      content: '♡';
+      position: absolute;
+      right: 27px;
+      top: 25px;
+      color: #e6a1b1;
+      font: 32px/1 var(--serif);
+      transform: rotate(12deg);
+    }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--rose-dark);
+      font-size: 11px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      max-width: 560px;
+      font: 400 clamp(42px, 8vw, 74px)/.98 var(--serif);
+      letter-spacing: -.045em;
+      text-wrap: balance;
+    }
+    h1 em { color: var(--rose); font-weight: 400; }
+    .intro {
+      max-width: 470px;
+      margin: 23px 0 0;
+      color: #80636d;
+      font: 17px/1.7 var(--serif);
+    }
+    .open-button {
+      min-height: 48px;
+      margin-top: 29px;
+      padding: 0 21px;
+      border: 1px solid var(--rose);
+      border-radius: 999px;
+      color: white;
+      background: var(--rose);
+      font: 600 13px var(--sans);
+      letter-spacing: .025em;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+      box-shadow: 0 5px 14px rgba(190, 93, 122, .16);
+    }
+    .open-button:hover { background: var(--rose-dark); transform: translateY(-2px); }
+    .open-button:focus-visible { outline: 3px solid #f3b6c5; outline-offset: 4px; }
+    .letter {
+      margin-top: 28px;
+      padding-top: 25px;
+      border-top: 1px solid var(--line);
+      animation: arrive .45s ease both;
+    }
+    .letter[hidden] { display: none; }
+    .letter p {
+      margin: 0 0 16px;
+      color: #634852;
+      font: 16px/1.8 var(--serif);
+    }
+    .letter .greeting { color: var(--rose-dark); font-size: 19px; }
+    .wishes {
+      margin: 20px 0 23px;
+      padding: 0;
+      list-style: none;
+      color: #634852;
+      font: 15px/1.7 var(--serif);
+    }
+    .wishes li { position: relative; padding-left: 19px; margin: 6px 0; }
+    .wishes li::before {
+      content: '✿'; position: absolute; left: 0; top: 1px;
+      color: var(--rose); font-size: 11px;
+    }
+    .signoff {
+      margin-top: 23px;
+      color: var(--rose-dark);
+      font: 22px/1.4 var(--serif);
+    }
+    .signature {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font: 12px var(--sans);
+      letter-spacing: .08em;
+    }
+    .footnote {
+      margin: 17px 5px 0;
+      color: #a58b93;
+      font-size: 11px;
+      letter-spacing: .04em;
+      text-align: right;
+    }
+    @keyframes arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 520px) {
+      body { padding: 20px 14px; }
+      .topline { margin-bottom: 12px; font-size: 9px; }
+      .card { min-height: 0; padding: 47px 25px 34px; border-bottom-left-radius: 26px; }
+      .card::after { right: 19px; top: 20px; font-size: 27px; }
+      .intro { font-size: 16px; }
+      .letter p { font-size: 15px; }
+      .wishes { font-size: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topline"><span>Kartu kecil, rasa besar</span><span>4 Desember</span></div>
+    <article class="card" aria-labelledby="title">
+      <p class="eyebrow">Dibuat khusus untukmu</p>
+      <h1 id="title">Untuk <em>Nana</em></h1>
+      <p class="intro">Ada sedikit ucapan dari seseorang yang senang bisa satu kelas denganmu.</p>
+      <button class="open-button" id="openCard" type="button" aria-expanded="false" aria-controls="letter">Buka ucapan kecil</button>
+      <section class="letter" id="letter" aria-label="Ucapan ulang tahun" hidden>
+        <p class="greeting">Nana imup, selamat ulang tahun! 🎀 Di tanggal 4 Desember ini, semoga harimu semanis senyummu.</p>
+        <p>Sebagai teman sekelasmu di Teknik Informatika, aku senang punya Nana yang lucu dan imut. Aku sayang banget sama kamu. Website/kartu ini aku buat sendiri khusus untukmu, sebagai tanda kecil betapa berharganya kamu buat aku. Kalau umur bisa di-update seperti aplikasi, semoga versi barunya membawa banyak hal baik—dan tenang, aku selalu ada untuk menemani kamu.</p>
+        <ul class="wishes">
+          <li>Semoga segala urusanmu diberi kemudahan.</li>
+          <li>Semoga kamu diberkahi umur panjang dan selalu sehat.</li>
+          <li>Semoga kamu makin cantik setiap harinya.</li>
+          <li>Semoga kamu makin dewasa seiring bertambahnya umur.</li>
+        </ul>
+        <p class="signoff">I love you more, Nana 💗<span class="signature">— Rizky</span></p>
+      </section>
+    </article>
+    <p class="footnote">Dari aku, Rizky</p>
+  </main>
+  <script>
+    const button = document.getElementById('openCard');
+    const letter = document.getElementById('letter');
+    button.addEventListener('click', () => {
+      const isOpen = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!isOpen));
+      letter.hidden = isOpen;
+      button.textContent = isOpen ? 'Buka ucapan kecil' : 'Tutup ucapan';
+      if (!isOpen) letter.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+</body>
+</html>
