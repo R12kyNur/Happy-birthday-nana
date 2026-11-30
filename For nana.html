@@ -203,8 +203,8 @@
 
       <div class="song-row">
         <button class="song-button" id="playSong" type="button">Putar potongan lagu</button>
-        <span class="song-note" id="songStatus">Tambahkan file lagu-nana.mp3 ke folder yang sama.</span>
-        <audio id="birthdaySong" src="lagu-nana.mp3" preload="metadata"></audio>
+        <span class="song-note" id="songStatus">Tambahkan file lagu.mp3 ke folder yang sama.</span>
+        <audio id="birthdaySong" src="lagu.mp3" preload="metadata"></audio>
       </div>
 
       <button class="open-button" id="openCard" type="button" aria-expanded="false" aria-controls="letter">Buka ucapan kecil</button>
@@ -251,7 +251,7 @@
           playSongButton.textContent = 'Jeda lagu';
           songStatus.textContent = `Memutar potongan ${clipStart}–${clipEnd} detik`;
         } catch {
-          songStatus.textContent = 'Pastikan lagu-nana.mp3 ada di folder yang sama.';
+          songStatus.textContent = 'Pastikan lagu.mp3 ada di folder yang sama.';
           playSongButton.textContent = 'Putar potongan lagu';
         }
       } else {
@@ -276,7 +276,7 @@
     });
 
     birthdaySong.addEventListener('error', () => {
-      songStatus.textContent = 'Tambahkan lagu-nana.mp3 ke folder yang sama.';
+      songStatus.textContent = 'Tambahkan lagu.mp3 ke folder yang sama.';
     });
   </script>
 </body>
