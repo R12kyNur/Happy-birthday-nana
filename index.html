@@ -208,10 +208,13 @@
     const birthdaySong = document.getElementById('birthdaySong');
     const songStatus = document.getElementById('songStatus');
     const clipStart = 0.44;
-    const clipEnd = 1.50;
+    const clipEnd = 2.50;
     let songPlayed = false;
 
-    openButton.addEventListener('click', async () => {
+    // Preload the audio to reduce delay
+    birthdaySong.load();
+
+    openButton.addEventListener('click', () => {
       const isOpen = openButton.getAttribute('aria-expanded') === 'true';
       openButton.setAttribute('aria-expanded', String(!isOpen));
       letter.hidden = isOpen;
@@ -221,14 +224,22 @@
         letter.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
         // Play song automatically when opening the letter for the first time
+        // Must be called synchronously in the click handler for autoplay policy
         if (!songPlayed) {
           try {
             if (birthdaySong.currentTime < clipStart || birthdaySong.currentTime >= clipEnd) {
               birthdaySong.currentTime = clipStart;
             }
-            await birthdaySong.play();
-            songPlayed = true;
-            songStatus.textContent = `Memutar potongan ${clipStart}–${clipEnd} detik 🎵`;
+            // Play immediately - must be synchronous in user interaction
+            const playPromise = birthdaySong.play();
+            if (playPromise !== undefined) {
+              playPromise.then(() => {
+                songPlayed = true;
+                songStatus.textContent = `Memutar potongan ${clipStart}–${clipEnd} detik 🎵`;
+              }).catch(() => {
+                songStatus.textContent = 'Klik sekali lagi untuk memutar lagu 🎵';
+              });
+            }
           } catch {
             songStatus.textContent = 'Pastikan lagu.mp3 ada di folder yang sama.';
           }
