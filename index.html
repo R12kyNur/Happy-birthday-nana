@@ -91,25 +91,6 @@
       color: #80636d;
       font: 17px/1.7 var(--serif);
     }
-    .song-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px 14px;
-      margin-top: 18px;
-    }
-    .song-button {
-      min-height: 44px;
-      padding: 0 18px;
-      border: 1px solid var(--rose);
-      border-radius: 999px;
-      color: white;
-      background: var(--rose);
-      font: 600 12px var(--sans);
-      cursor: pointer;
-    }
-    .song-button:hover { background: var(--rose-dark); }
-    .song-button:focus-visible { outline: 3px solid #f3b6c5; outline-offset: 3px; }
     .song-note { color: var(--muted); font: 11px/1.5 var(--sans); }
     .open-button {
       min-height: 48px;
@@ -201,11 +182,8 @@
       <h1 id="title">Untuk <em>Nana</em></h1>
       <p class="intro">Ada sedikit ucapan dari seseorang yang senang bisa satu kelas denganmu.</p>
 
-      <div class="song-row">
-        <button class="song-button" id="playSong" type="button">Putar potongan lagu</button>
-        <span class="song-note" id="songStatus">Tambahkan file lagu.mp3 ke folder yang sama.</span>
-        <audio id="birthdaySong" src="lagu.mp3" preload="metadata"></audio>
-      </div>
+      <audio id="birthdaySong" src="lagu.mp3" preload="metadata"></audio>
+      <p class="song-note" id="songStatus" style="margin-top: 18px;">Lagu akan diputar saat ucapan dibuka.</p>
 
       <button class="open-button" id="openCard" type="button" aria-expanded="false" aria-controls="letter">Buka ucapan kecil</button>
       <section class="letter" id="letter" aria-label="Ucapan ulang tahun" hidden>
@@ -227,37 +205,34 @@
   <script>
     const openButton = document.getElementById('openCard');
     const letter = document.getElementById('letter');
-    openButton.addEventListener('click', () => {
+    const birthdaySong = document.getElementById('birthdaySong');
+    const songStatus = document.getElementById('songStatus');
+    const clipStart = 0.44;
+    const clipEnd = 1.50;
+    let songPlayed = false;
+
+    openButton.addEventListener('click', async () => {
       const isOpen = openButton.getAttribute('aria-expanded') === 'true';
       openButton.setAttribute('aria-expanded', String(!isOpen));
       letter.hidden = isOpen;
       openButton.textContent = isOpen ? 'Buka ucapan kecil' : 'Tutup ucapan';
-      if (!isOpen) letter.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    });
 
-    const birthdaySong = document.getElementById('birthdaySong');
-    const playSongButton = document.getElementById('playSong');
-    const songStatus = document.getElementById('songStatus');
-    const clipStart = 0.44;
-    const clipEnd = 1.50;
+      if (!isOpen) {
+        letter.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
-    playSongButton.addEventListener('click', async () => {
-      if (birthdaySong.paused) {
-        if (birthdaySong.currentTime < clipStart || birthdaySong.currentTime >= clipEnd) {
-          birthdaySong.currentTime = clipStart;
+        // Play song automatically when opening the letter for the first time
+        if (!songPlayed) {
+          try {
+            if (birthdaySong.currentTime < clipStart || birthdaySong.currentTime >= clipEnd) {
+              birthdaySong.currentTime = clipStart;
+            }
+            await birthdaySong.play();
+            songPlayed = true;
+            songStatus.textContent = `Memutar potongan ${clipStart}–${clipEnd} detik 🎵`;
+          } catch {
+            songStatus.textContent = 'Pastikan lagu.mp3 ada di folder yang sama.';
+          }
         }
-        try {
-          await birthdaySong.play();
-          playSongButton.textContent = 'Jeda lagu';
-          songStatus.textContent = `Memutar potongan ${clipStart}–${clipEnd} detik`;
-        } catch {
-          songStatus.textContent = 'Pastikan lagu.mp3 ada di folder yang sama.';
-          playSongButton.textContent = 'Putar potongan lagu';
-        }
-      } else {
-        birthdaySong.pause();
-        playSongButton.textContent = 'Lanjutkan lagu';
-        songStatus.textContent = 'Lagu dijeda';
       }
     });
 
@@ -265,13 +240,11 @@
       if (birthdaySong.currentTime >= clipEnd) {
         birthdaySong.pause();
         birthdaySong.currentTime = clipStart;
-        playSongButton.textContent = 'Putar ulang lagu';
         songStatus.textContent = 'Potongan selesai';
       }
     });
 
     birthdaySong.addEventListener('ended', () => {
-      playSongButton.textContent = 'Putar ulang lagu';
       songStatus.textContent = 'Lagu selesai';
     });
 
