@@ -156,6 +156,29 @@
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    /* Falling hearts */
+    .hearts-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      top: -20px;
+      font-size: 18px;
+      animation: fall linear forwards;
+      opacity: 0;
+      filter: drop-shadow(0 2px 4px rgba(217, 111, 140, .3));
+    }
+    @keyframes fall {
+      0%   { opacity: 0; transform: translateY(0) rotate(0deg) scale(0.8); }
+      10%  { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { opacity: 0; transform: translateY(110vh) rotate(360deg) scale(1); }
+    }
     @media (max-width: 520px) {
       body { padding: 20px 14px; }
       .topline { margin-bottom: 12px; font-size: 9px; }
@@ -176,6 +199,7 @@
 </head>
 <body>
   <main class="page">
+    <div class="hearts-container" id="heartsContainer" aria-hidden="true"></div>
     <div class="topline"><span>Kartu kecil, rasa besar</span><span>4 Desember</span></div>
     <article class="card" aria-labelledby="title">
       <p class="eyebrow">Dibuat khusus untukmu</p>
@@ -197,7 +221,7 @@
           <li>Semoga doa-doa dan impianmu terwujud.</li>
           <li>Semangat kuliahnya, sayang! 💗💗💗</li>
         </ul>
-        <p class="signoff">I love you more, Nana 💗<span class="signature">— Rizky Nur</span></p>
+        <p class="signoff">I love you more, Nana 💗<span class="signature">-- Rizky Nur</span></p>
       </section>
     </article>
     <p class="footnote">Dari aku, Rizky Nur</p>
@@ -207,11 +231,36 @@
     const letter = document.getElementById('letter');
     const birthdaySong = document.getElementById('birthdaySong');
     const songStatus = document.getElementById('songStatus');
-    const clipStart = 44;
+    const heartsContainer = document.getElementById('heartsContainer');
+    const clipStart = 0.44;
     let songPlayed = false;
+    let heartsStarted = false;
 
     // Preload the audio to reduce delay
     birthdaySong.load();
+
+    // Falling hearts
+    const heartChars = ['♡', '♥', '❤', '💗', '💖', '💕', '💓', '💞'];
+    function spawnHeart() {
+      if (!heartsStarted) return;
+      const heart = document.createElement('span');
+      heart.className = 'heart';
+      heart.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (14 + Math.random() * 12) + 'px';
+      heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+      heart.style.animationDelay = '0s';
+      heartsContainer.appendChild(heart);
+      // Remove after animation
+      setTimeout(() => heart.remove(), 7000);
+    }
+    function startHearts() {
+      heartsStarted = true;
+      // Initial burst
+      for (let i = 0; i < 15; i++) setTimeout(spawnHeart, i * 80);
+      // Continuous
+      setInterval(spawnHeart, 350);
+    }
 
     openButton.addEventListener('click', () => {
       const isOpen = openButton.getAttribute('aria-expanded') === 'true';
@@ -221,6 +270,9 @@
 
       if (!isOpen) {
         letter.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        // Start falling hearts on first open
+        if (!heartsStarted) startHearts();
 
         // Play song automatically when opening the letter for the first time
         // Must be called synchronously in the click handler for autoplay policy
