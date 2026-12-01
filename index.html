@@ -208,7 +208,6 @@
     const birthdaySong = document.getElementById('birthdaySong');
     const songStatus = document.getElementById('songStatus');
     const clipStart = 0.44;
-    const clipEnd = 2.50;
     let songPlayed = false;
 
     // Preload the audio to reduce delay
@@ -227,7 +226,7 @@
         // Must be called synchronously in the click handler for autoplay policy
         if (!songPlayed) {
           try {
-            if (birthdaySong.currentTime < clipStart || birthdaySong.currentTime >= clipEnd) {
+            if (birthdaySong.currentTime < clipStart) {
               birthdaySong.currentTime = clipStart;
             }
             // Play immediately - must be synchronous in user interaction
@@ -235,7 +234,7 @@
             if (playPromise !== undefined) {
               playPromise.then(() => {
                 songPlayed = true;
-                songStatus.textContent = `Memutar potongan ${clipStart}–${clipEnd} detik 🎵`;
+                songStatus.textContent = `Memutar dari detik ${clipStart} sampai selesai 🎵`;
               }).catch(() => {
                 songStatus.textContent = 'Klik sekali lagi untuk memutar lagu 🎵';
               });
@@ -244,14 +243,6 @@
             songStatus.textContent = 'Pastikan lagu.mp3 ada di folder yang sama.';
           }
         }
-      }
-    });
-
-    birthdaySong.addEventListener('timeupdate', () => {
-      if (birthdaySong.currentTime >= clipEnd) {
-        birthdaySong.pause();
-        birthdaySong.currentTime = clipStart;
-        songStatus.textContent = 'Potongan selesai';
       }
     });
 
